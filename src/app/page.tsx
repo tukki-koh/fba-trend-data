@@ -717,10 +717,10 @@ export default async function HomePage() {
                 className="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-white font-bold text-base px-8 py-4 rounded-full transition-colors">
                 <Gift size={18} /> 無料サンプルを受け取る
               </a>
-              <Link href="/checkout?plan=standard"
+              <a href="#pricing"
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base px-8 py-4 rounded-full transition-colors">
-                月額1,480円で始める <ArrowRight size={16} />
-              </Link>
+                料金プランを見る <ArrowRight size={16} />
+              </a>
             </div>
             <p className="text-stone-500 text-xs mt-6">カード登録なしで無料サンプル ／ 解約はいつでも1クリック</p>
           </div>
