@@ -45,3 +45,6 @@ __pycache__/
 *.pyc
 /tmp/reports/
 out/
+
+# 常駐サービスのログ（ノイズが溜まるので管理しない）
+logs/
