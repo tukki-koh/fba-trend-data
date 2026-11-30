@@ -7,6 +7,7 @@ import FreeSampleForm from "@/components/FreeSampleForm";
 import HeroEmailCapture from "@/components/HeroEmailCapture";
 import PlanPicker from "@/components/PlanPicker";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
+import Reveal from "@/components/Reveal";
 import { getDeliveryStats } from "@/lib/deliveryStats";
 
 // 配信実績（本数・連続週数）は毎週更新されるため、1時間ごとに再生成する
@@ -355,13 +356,16 @@ export default async function HomePage() {
               5カテゴリ分のリサーチが、コーヒーを淹れる間に終わります。
             </p>
 
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-8">
-              <Link href="#free-sample"
-                className="group shrink-0 inline-flex items-center justify-center gap-2 whitespace-nowrap bg-amber-500 hover:bg-amber-400 text-white text-base font-bold px-7 py-4 rounded-full transition-all shadow-xl shadow-amber-900/40">
-                <Gift size={18} /> 30秒で無料サンプルを受け取る（カード不要）
-              </Link>
+            {/* ヒーローの行動はひとつだけ。
+                以前はアンバーのジャンプリンク（下の同じフォームへ飛ぶだけ）と
+                入力フォームが並び、主導線が割れていた。入力はその場で完結するので
+                そちらに一本化し、ジャンプリンクは撤去した。 */}
+            <div className="mb-5">
               <HeroEmailCapture />
             </div>
+            <p className="text-sm text-stone-300 mb-8 [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
+              30秒で届きます。カード登録は不要です。
+            </p>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {TRUST_CHIPS.map((c) => (
@@ -376,6 +380,7 @@ export default async function HomePage() {
 
       {/* ── 届くレポートの実物 ── */}
       <section className="py-20 md:py-24 px-5">
+        <Reveal>
         {/* [&>*]:min-w-0 — grid の子は min-width:auto で内容幅まで膨らみ truncate が効かないため */}
         <div className="max-w-5xl mx-auto grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] gap-12 lg:gap-14 items-center [&>*]:min-w-0">
           <div>
@@ -394,10 +399,12 @@ export default async function HomePage() {
           </div>
           <ReportPreview />
         </div>
+        </Reveal>
       </section>
 
       {/* ── 信頼バンド（実績数字） ── */}
       <section className="px-5">
+        <Reveal>
         <div className="max-w-5xl mx-auto bg-stone-900 rounded-3xl px-6 py-10 md:py-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
@@ -414,10 +421,12 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ── 課題 ── */}
       <section className="py-20 md:py-28 px-5">
+        <Reveal>
         <div className="max-w-3xl mx-auto text-center">
           <div className="text-sm font-semibold text-amber-600 mb-3">なぜ、このサービスなのか</div>
           <h2 className="text-2xl md:text-3xl font-bold mb-6 text-stone-900 leading-snug">
@@ -485,10 +494,12 @@ export default async function HomePage() {
             </ul>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ── 使い方 3ステップ ── */}
       <section className="py-20 md:py-24 px-5 bg-white border-y border-stone-100">
+        <Reveal>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-2xl md:text-3xl font-bold text-stone-900 mb-3">始め方は、かんたん3ステップ</h2>
@@ -511,10 +522,12 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ── 無料サンプル ── */}
       <section id="free-sample" className="scroll-mt-20 py-20 md:py-24 px-5">
+        <Reveal>
         <div className="max-w-2xl mx-auto text-center bg-white rounded-3xl border border-stone-200 shadow-sm p-8 md:p-12">
           <div className="inline-flex items-center gap-2 bg-amber-50 text-amber-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
             <Gift size={13} /> まずは無料で
@@ -528,10 +541,12 @@ export default async function HomePage() {
           <p className="text-stone-400 text-sm mb-8">カード登録なし。届いたレポートを見てから、続けるかどうかゆっくり決めてください。期限が来て自動的に有料プランへ切り替わることもありません。</p>
           <FreeSampleForm />
         </div>
+        </Reveal>
       </section>
 
       {/* ── レポート内容 ── */}
       <section className="py-20 md:py-24 px-5 bg-white border-y border-stone-100">
+        <Reveal>
         <div className="max-w-5xl mx-auto">
           <div className="max-w-2xl mb-12">
             <h2 className="text-2xl md:text-3xl font-bold mb-3 text-stone-900">1通に、必要なものだけを。</h2>
@@ -588,10 +603,12 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ── 料金 ── */}
       <section id="pricing" className="scroll-mt-20 py-20 md:py-28 px-5">
+        <Reveal>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold mb-3 text-stone-900">シンプルな2つのプラン</h2>
@@ -605,10 +622,12 @@ export default async function HomePage() {
             </a>
           </p>
         </div>
+        </Reveal>
       </section>
 
       {/* ── 配信実績・データの出どころ（事実のみ） ── */}
       <section className="py-20 md:py-24 px-5 bg-white border-y border-stone-100">
+        <Reveal>
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold mb-3 text-stone-900">配信実績と、データの出どころ</h2>
@@ -663,10 +682,12 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ── 返金保証 ── */}
       <section className="py-16 px-5">
+        <Reveal>
         <div className="max-w-3xl mx-auto bg-amber-50 border border-amber-200 rounded-3xl p-8 md:p-10 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
           <span className="shrink-0 w-16 h-16 rounded-2xl bg-white border border-amber-200 flex items-center justify-center">
             <ShieldCheck size={30} className="text-amber-500" />
@@ -679,10 +700,12 @@ export default async function HomePage() {
             </p>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ── FAQ ── */}
       <section id="faq" className="scroll-mt-20 py-20 md:py-24 px-5 bg-white border-t border-stone-100">
+        <Reveal>
         <div className="max-w-2xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold mb-10 text-stone-900 text-center">よくある質問</h2>
           <div className="space-y-3">
@@ -697,10 +720,12 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ── 最終CTA ── */}
       <section className="px-5 pb-24 pt-4">
+        <Reveal>
         {/* overflow-hidden だけでは装飾グローが横スクロールを生むため max-w も併用 */}
         <div className="max-w-4xl mx-auto bg-stone-900 rounded-3xl px-6 py-14 md:py-20 text-center relative overflow-hidden isolate">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[500px] h-[300px] bg-amber-500/20 blur-3xl -z-10" aria-hidden />
@@ -725,6 +750,7 @@ export default async function HomePage() {
             <p className="text-stone-500 text-xs mt-6">カード登録なしで無料サンプル ／ 解約はいつでも1クリック</p>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ── フッター ── */}
@@ -735,9 +761,9 @@ export default async function HomePage() {
             FBAトレンドレーダー
           </span>
           <div className="flex gap-6 text-sm text-stone-500">
-            <Link href="/terms" className="hover:text-stone-900 transition-colors">利用規約</Link>
-            <Link href="/privacy" className="hover:text-stone-900 transition-colors">プライバシーポリシー</Link>
-            <Link href="/contact" className="hover:text-stone-900 transition-colors">お問い合わせ</Link>
+            <Link href="/terms" className="inline-flex items-center min-h-[44px] px-1 hover:text-stone-900 transition-colors">利用規約</Link>
+            <Link href="/privacy" className="inline-flex items-center min-h-[44px] px-1 hover:text-stone-900 transition-colors">プライバシーポリシー</Link>
+            <Link href="/contact" className="inline-flex items-center min-h-[44px] px-1 hover:text-stone-900 transition-colors">お問い合わせ</Link>
           </div>
           <p className="text-xs text-stone-400">© 2026 FBAトレンドレーダー</p>
         </div>

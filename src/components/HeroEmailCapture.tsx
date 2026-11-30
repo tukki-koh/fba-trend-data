@@ -41,25 +41,33 @@ export default function HeroEmailCapture() {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row shrink-0 gap-3 w-full sm:w-auto">
+      {/* ヒーロー唯一の操作。送信ボタンは主導線なのでアンバーで塗る
+          （以前は白＝副次的な見た目で、横のジャンプリンクに主役を取られていた）。
+          shrink-0 を外し min-w-0 を付けて、狭い画面でも押し出されないようにする。 */}
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+        <label htmlFor="hero-email" className="sr-only">メールアドレス</label>
         <input
+          id="hero-email"
           type="email"
           required
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="メールアドレスを入力"
           disabled={status === "loading"}
-          className="px-5 py-4 rounded-full border border-stone-200 bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:outline-none text-stone-900 text-base transition-colors w-full sm:w-64"
+          className="min-w-0 px-5 py-4 rounded-full border border-stone-200 bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:outline-none text-stone-900 text-base transition-colors w-full sm:w-64"
         />
         <button
           type="submit"
-          disabled={status === "loading" || !email}
-          className="inline-flex items-center justify-center gap-2 bg-white border border-stone-200 text-stone-800 hover:border-stone-300 disabled:opacity-60 text-base font-semibold px-7 py-4 rounded-full transition-colors whitespace-nowrap"
+          // 未入力でも押せるままにする。初手から灰色に沈んだ主ボタンは
+          // 「使えない」と読まれて離脱を生む。空送信は input の required が弾く。
+          disabled={status === "loading"}
+          className="min-w-0 inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-white disabled:opacity-70 text-base font-bold px-7 py-4 rounded-full transition-colors shadow-xl shadow-amber-900/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
         >
           {status === "loading" ? (
             <><Loader2 size={18} className="animate-spin" /> 送信中</>
           ) : (
-            <><Gift size={18} className="text-amber-500" /> 無料で中身を見る <ArrowRight size={14} className="opacity-50" /></>
+            <><Gift size={18} /> <span className="truncate">無料サンプルを受け取る</span> <ArrowRight size={14} className="opacity-70 shrink-0" /></>
           )}
         </button>
       </form>
