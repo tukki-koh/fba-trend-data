@@ -1,4 +1,4 @@
-import { CheckCircle, TrendingUp, Clock, ShieldCheck, ArrowRight, Gift, Mail, FileText, Search } from "lucide-react";
+import { CheckCircle, TrendingUp, ShieldCheck, ArrowRight, Gift, Mail, FileText, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -8,6 +8,7 @@ import HeroEmailCapture from "@/components/HeroEmailCapture";
 import PlanPicker from "@/components/PlanPicker";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import Reveal from "@/components/Reveal";
+import RadarScope from "@/components/RadarScope";
 import { getDeliveryStats } from "@/lib/deliveryStats";
 
 // 配信実績（本数・連続週数）は毎週更新されるため、1時間ごとに再生成する
@@ -18,6 +19,15 @@ export const metadata: Metadata = {
   description:
     "毎週月曜7時、Amazon JP売れ筋TOP10×5カテゴリを価格・Amazonリンク付きPDFで自動配信。月額1,480円〜、無料サンプルはカード登録不要で今すぐ確認。",
 };
+
+// ヒーローに並べる事実。いずれも商品の仕様であり、実績値ではない。
+// 利用者数・配信実績のような裏づけの取れない数字はここに置かない。
+const HERO_FACTS = [
+  { label: "カテゴリ", value: "5" },
+  { label: "掲載順位", value: "TOP10" },
+  { label: "配信", value: "月曜 7:00" },
+  { label: "返金保証", value: "14日" },
+] as const;
 
 const PLANS = [
   {
@@ -274,12 +284,6 @@ const CATEGORIES = [
   { name: "ベビー", img: "/images/cat-baby.webp", alt: "ベビー用のブランケットと木のおもちゃ" },
 ];
 
-const TRUST_CHIPS = [
-  { icon: <ShieldCheck size={15} />, label: "14日間 全額返金保証" },
-  { icon: <CheckCircle size={15} />, label: "カード登録なしで試せる" },
-  { icon: <Clock size={15} />, label: "解約はいつでも1クリック" },
-];
-
 export default async function HomePage() {
   const deliveryStats = await getDeliveryStats();
 
@@ -306,74 +310,78 @@ export default async function HomePage() {
         </div>
       </nav>
 
-      {/* ── ヒーロー（全面写真） ── */}
-      {/* isolate: 背景写真と遮蔽を section 内で重ねるための独立スタッキング文脈 */}
-      <section className="relative isolate min-h-[92vh] sm:min-h-[88vh] flex items-center overflow-hidden bg-stone-950">
-        {/* 背景写真 */}
-        <Image
-          src="/images/hero-bg.webp"
-          alt=""
-          fill
-          priority
-          quality={85}
-          sizes="100vw"
-          className="object-cover object-center"
-          aria-hidden
-        />
-        {/* 可読性のための遮蔽（写真の上に二重に敷く） */}
-        <div className="absolute inset-0 bg-stone-950/55" aria-hidden />
+      {/* ── ヒーロー（レーダー） ──
+          サービス名どおり、回転するレーダーが商品を拾う世界観。
+          isolate: 背景のレーダーと文字を section 内で重ねるための独立スタッキング文脈。
+          操作は HeroEmailCapture の1つだけ（同じフォームへ飛ぶリンクは置かない）。 */}
+      <section className="relative isolate flex min-h-[94svh] items-center overflow-hidden bg-[#0a0907]">
+        {/* レーダー本体。モバイルは背面に薄く敷き、lg以上は右側に円が収まる形で置く。
+            円が切れると「装置」に見えないので、画面内に全体を入れる。 */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/80 to-stone-950/35"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center
+                     opacity-40 lg:left-1/2 lg:justify-end lg:pr-[3vw] lg:opacity-100"
+          aria-hidden
+        >
+          <RadarScope className="aspect-square w-[118vw] max-w-none lg:h-[min(76vh,660px)] lg:w-[min(76vh,660px)]" />
+        </div>
+
+        {/* 文字側だけ暗く落として可読性を確保。
+            右（レーダー側）は透かして光を残す。 */}
+        <div
+          className="pointer-events-none absolute inset-0
+                     bg-[radial-gradient(95%_110%_at_0%_50%,rgba(10,9,7,0.97)_25%,rgba(10,9,7,0.72)_48%,rgba(10,9,7,0)_78%)]"
           aria-hidden
         />
+        {/* 下端を背景色に溶かして次セクションへつなぐ */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#0a0907]" aria-hidden />
 
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 pt-28 pb-16 sm:pt-32 sm:pb-20">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/45 text-amber-200 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-7 backdrop-blur-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-20 pt-28 sm:pt-32">
+          <div className="max-w-2xl">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur-sm">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              </span>
               副業FBA・せどり向け｜毎週月曜 AM7:00 自動配信
             </div>
 
             <h1
-              className="text-[2rem] sm:text-[2.9rem] lg:text-[3.4rem] font-bold leading-[1.15] tracking-tight mb-6 text-white
-                         [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]"
+              className="mb-6 text-[2.1rem] font-bold leading-[1.14] tracking-tight text-white sm:text-[3rem] lg:text-[3.6rem]"
               data-speakable
             >
-              仕入れリサーチは、<br />
-              {/* sm以上は1行に固定。モバイルは語の途中で切れないよう塊ごとに折り返す */}
+              売れている商品を、
+              <br />
               <span className="sm:whitespace-nowrap">
-                <span className="text-amber-300">週1通のメール</span>
-                <span className="inline-block">だけでいい。</span>
+                <span className="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-300 bg-clip-text text-transparent">
+                  毎週月曜に捕捉
+                </span>
+                <span className="inline-block">する。</span>
               </span>
             </h1>
 
-            <p
-              className="text-base sm:text-xl text-stone-200 mb-9 leading-relaxed max-w-xl
-                         [text-shadow:0_1px_16px_rgba(0,0,0,0.6)]"
-              data-speakable
-            >
-              Amazon JPの売れ筋ランキングTOP10を、毎週月曜の朝に自動でお届け。
-              5カテゴリ分のリサーチが、コーヒーを淹れる間に終わります。
+            <p className="mb-9 max-w-xl text-base leading-relaxed text-stone-300 sm:text-lg" data-speakable>
+              Amazon JPの売れ筋ランキングTOP10を5カテゴリ分、価格とリンクつきで自動収集。
+              リサーチに溶けていた時間が、コーヒーを淹れる間に終わります。
             </p>
 
-            {/* ヒーローの行動はひとつだけ。
-                以前はアンバーのジャンプリンク（下の同じフォームへ飛ぶだけ）と
-                入力フォームが並び、主導線が割れていた。入力はその場で完結するので
-                そちらに一本化し、ジャンプリンクは撤去した。 */}
-            <div className="mb-5">
+            <div className="mb-4">
               <HeroEmailCapture />
             </div>
-            <p className="text-sm text-stone-300 mb-8 [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
-              30秒で届きます。カード登録は不要です。
-            </p>
+            <p className="mb-9 text-sm text-stone-400">30秒で届きます。カード登録は不要です。</p>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              {TRUST_CHIPS.map((c) => (
-                <span key={c.label} className="inline-flex items-center gap-1.5 text-[13px] text-stone-200 font-medium">
-                  <span className="text-emerald-400">{c.icon}</span> {c.label}
-                </span>
+            {/* 事実だけを並べる。実績や利用者数のような裏づけのない数字は書かない */}
+            <dl className="flex flex-wrap gap-x-10 gap-y-5 border-t border-white/10 pt-7">
+              {HERO_FACTS.map((f) => (
+                <div key={f.label}>
+                  <dt className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
+                    {f.label}
+                  </dt>
+                  <dd className="font-mono text-xl font-bold tracking-tight text-amber-300 sm:text-2xl">
+                    {f.value}
+                  </dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </section>
