@@ -74,7 +74,7 @@ export default function FreeSampleForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="メールアドレスを入力"
-          className="flex-1 px-5 py-4 rounded-full border border-stone-300 focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:outline-none text-stone-900 text-base transition-colors"
+          className="flex-1 px-5 py-4 rounded-full border border-white/15 focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:outline-none text-white text-base transition-colors"
           disabled={status === "loading"}
         />
         <button

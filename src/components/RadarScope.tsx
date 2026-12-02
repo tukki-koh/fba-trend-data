@@ -57,12 +57,14 @@ export default function RadarScope({ className }: { className?: string }) {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx = w / 2;
       cy = h / 2;
-      radius = Math.min(w, h) / 2 - 6;
+      // レイアウト確定前や極小表示では負になり、arc() が IndexSizeError を投げる
+      radius = Math.max(0, Math.min(w, h) / 2 - 6);
     }
 
     const AMBER = "251, 191, 36"; // amber-400
 
     function grid() {
+      if (radius <= 0) return;
       ctx!.save();
       ctx!.strokeStyle = `rgba(${AMBER}, 0.16)`;
       ctx!.lineWidth = 1;
@@ -116,6 +118,10 @@ export default function RadarScope({ className }: { className?: string }) {
     function frame(now: number) {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
+      if (radius <= 0) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       angle += dt * 0.9; // 1周およそ7秒
       if (angle > Math.PI * 2) angle -= Math.PI * 2;
 

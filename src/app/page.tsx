@@ -9,6 +9,8 @@ import PlanPicker from "@/components/PlanPicker";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import Reveal from "@/components/Reveal";
 import RadarScope from "@/components/RadarScope";
+import CountUp from "@/components/CountUp";
+import RankBars from "@/components/RankBars";
 import { getDeliveryStats } from "@/lib/deliveryStats";
 
 // 配信実績（本数・連続週数）は毎週更新されるため、1時間ごとに再生成する
@@ -215,13 +217,13 @@ function ReportPreview() {
   return (
     <div className="relative">
       {/* 背景の重なり演出 */}
-      <div className="absolute -inset-3 bg-amber-200/30 rounded-[28px] rotate-2 hidden sm:block" aria-hidden />
-      <div className="relative bg-white rounded-2xl border border-stone-200/80 shadow-xl shadow-stone-300/40 overflow-hidden">
+      <div className="absolute -inset-3 bg-amber-500/20 rounded-[28px] rotate-2 hidden sm:block" aria-hidden />
+      <div className="relative bg-[#12100d] rounded-2xl border border-white/10 shadow-2xl shadow-black/60 overflow-hidden">
         {/* ウィンドウバー */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-stone-100 bg-stone-50/80">
-          <span className="w-3 h-3 rounded-full bg-stone-300" />
-          <span className="w-3 h-3 rounded-full bg-stone-300" />
-          <span className="w-3 h-3 rounded-full bg-stone-300" />
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/[0.04]">
+          <span className="w-3 h-3 rounded-full bg-white/25" />
+          <span className="w-3 h-3 rounded-full bg-white/25" />
+          <span className="w-3 h-3 rounded-full bg-white/25" />
           <div className="flex items-center gap-1.5 ml-3 text-xs text-stone-400">
             <FileText size={12} /> weekly_report_2026-W27.pdf
           </div>
@@ -230,45 +232,45 @@ function ReportPreview() {
         {/* レポート本体 */}
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between mb-1">
-            <div className="text-[11px] font-semibold tracking-wide text-amber-600 uppercase">Weekly Report</div>
+            <div className="text-[11px] font-semibold tracking-wide text-amber-400 uppercase">Weekly Report</div>
             <div className="text-[11px] text-stone-400">2026年 第27週</div>
           </div>
           <div className="flex items-baseline gap-2 mb-4">
-            <h3 className="text-lg font-bold text-stone-900">ペット用品</h3>
+            <h3 className="text-lg font-bold text-white">ペット用品</h3>
             <span className="text-xs text-stone-400">ベストセラー TOP5（全10位まで収録）</span>
           </div>
 
           <div className="space-y-1.5">
             {PREVIEW_ROWS.map((r) => (
-              <div key={r.rank} className="flex items-center gap-3 py-2 px-2.5 rounded-lg hover:bg-amber-50/60">
+              <div key={r.rank} className="flex items-center gap-3 py-2 px-2.5 rounded-lg hover:bg-amber-500/10">
                 <span className={`shrink-0 w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center ${
-                  r.rank === 1 ? "bg-amber-500 text-white" : "bg-stone-100 text-stone-500"
+                  r.rank === 1 ? "bg-amber-500 text-white" : "bg-white/10 text-stone-400"
                 }`}>{r.rank}</span>
-                <span className="flex-1 text-sm text-stone-700 truncate">{r.name}</span>
+                <span className="flex-1 text-sm text-stone-200 truncate">{r.name}</span>
                 {r.up && (
-                  <span className="hidden sm:inline-flex items-center gap-0.5 text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+                  <span className="hidden sm:inline-flex items-center gap-0.5 text-[10px] font-semibold text-emerald-400 bg-emerald-50 px-1.5 py-0.5 rounded">
                     <TrendingUp size={10} /> 上昇
                   </span>
                 )}
-                <span className="shrink-0 text-sm font-semibold text-stone-900 tabular-nums">{r.price}</span>
+                <span className="shrink-0 text-sm font-semibold text-white tabular-nums">{r.price}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-400">
+          <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-stone-400">
             <span>ペット・アウトドア・キッチン・ビューティー・ベビー</span>
-            <span className="text-amber-600 font-medium">Amazonリンク付き →</span>
+            <span className="text-amber-400 font-medium">Amazonリンク付き →</span>
           </div>
         </div>
       </div>
 
       {/* 届いたメール風のフローティングチップ */}
-      <div className="hidden md:flex absolute -bottom-5 -left-6 items-center gap-2.5 bg-white rounded-xl border border-stone-200 shadow-lg shadow-stone-300/40 px-4 py-3">
+      <div className="hidden md:flex absolute -bottom-5 -left-6 items-center gap-2.5 bg-white/[0.04] rounded-xl border border-white/10 shadow-lg shadow-black/50 px-4 py-3">
         <span className="w-9 h-9 rounded-full bg-amber-100 flex items-center justify-center">
-          <Mail size={16} className="text-amber-600" />
+          <Mail size={16} className="text-amber-400" />
         </span>
         <div className="leading-tight">
-          <div className="text-xs font-semibold text-stone-800">毎週月曜 7:00 に到着</div>
+          <div className="text-xs font-semibold text-stone-100">毎週月曜 7:00 に到着</div>
           <div className="text-[11px] text-stone-400">開くだけで今週の売れ筋がわかる</div>
         </div>
       </div>
@@ -288,7 +290,7 @@ export default async function HomePage() {
   const deliveryStats = await getDeliveryStats();
 
   return (
-    <div className="min-h-screen bg-[#faf9f7] text-stone-700 antialiased">
+    <div className="min-h-screen bg-[#0a0907] text-stone-200 antialiased">
       <Script id="json-ld" type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -300,10 +302,10 @@ export default async function HomePage() {
             FBAトレンドレーダー
           </span>
           <div className="flex items-center gap-5">
-            <a href="#pricing" className="hidden sm:inline text-sm text-stone-300 hover:text-white transition-colors">料金</a>
-            <a href="#faq" className="hidden sm:inline text-sm text-stone-300 hover:text-white transition-colors">よくある質問</a>
+            <a href="#pricing" className="hidden sm:inline-flex min-h-[44px] items-center px-1 text-sm text-stone-300 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">料金</a>
+            <a href="#faq" className="hidden sm:inline-flex min-h-[44px] items-center px-1 text-sm text-stone-300 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">よくある質問</a>
             <Link href="#free-sample"
-              className="bg-amber-500 hover:bg-amber-400 text-white text-sm font-semibold px-4 py-2 rounded-full transition-colors">
+              className="inline-flex min-h-[44px] items-center rounded-full bg-amber-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
               無料サンプルを受け取る（カード不要）
             </Link>
           </div>
@@ -373,7 +375,7 @@ export default async function HomePage() {
             <dl className="flex flex-wrap gap-x-10 gap-y-5 border-t border-white/10 pt-7">
               {HERO_FACTS.map((f) => (
                 <div key={f.label}>
-                  <dt className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
+                  <dt className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-400">
                     {f.label}
                   </dt>
                   <dd className="font-mono text-xl font-bold tracking-tight text-amber-300 sm:text-2xl">
@@ -392,16 +394,17 @@ export default async function HomePage() {
         {/* [&>*]:min-w-0 — grid の子は min-width:auto で内容幅まで膨らみ truncate が効かないため */}
         <div className="max-w-5xl mx-auto grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] gap-12 lg:gap-14 items-center [&>*]:min-w-0">
           <div>
-            <div className="text-sm font-semibold text-amber-600 mb-3">実際に届くもの</div>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-stone-900 leading-snug">
+            <div className="text-sm font-semibold text-amber-400 mb-3">実際に届くもの</div>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white leading-snug">
               月曜の朝、これが1通<br className="hidden sm:block" />届きます。
             </h2>
-            <p className="text-stone-600 leading-relaxed mb-6">
+            <p className="text-stone-300 leading-relaxed mb-6">
               5カテゴリのベストセラーTOP10を、商品名・その週の価格・Amazonへのリンクつきで
               1枚のPDFにまとめています。開いてすぐ、仕入れ判断に使える形にしてあります。
             </p>
             <a href="#free-sample"
-              className="inline-flex items-center gap-2 text-amber-600 font-semibold hover:underline">
+              className="inline-flex min-h-[44px] items-center gap-2 text-amber-400 font-semibold hover:underline
+                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
               <Gift size={16} /> 無料サンプルで中身を確認する
             </a>
           </div>
@@ -410,25 +413,46 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      {/* ── 信頼バンド（実績数字） ── */}
+      {/* ── スキャンの中身（順位の見え方）──
+          ヒーローの事実行と数字が重複していたバンドを置き換えた。
+          棒は「ランキングの見え方」を示す図解で、実測値ではない。 */}
       <section className="px-5">
         <Reveal>
-        <div className="max-w-5xl mx-auto bg-stone-900 rounded-3xl px-6 py-10 md:py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { num: "5", label: "分析カテゴリ", sub: "プロプランは20" },
-              { num: "TOP10", label: "毎週の掲載順位", sub: "価格・リンク付き" },
-              { num: "月曜 7:00", label: "自動でメール配信", sub: "受け取るだけ" },
-              { num: "14日", label: "全額返金保証", sub: "理由は問いません" },
-            ].map((item) => (
-              <div key={item.label}>
-                <div className="text-2xl md:text-3xl font-bold text-amber-400 tracking-tight">{item.num}</div>
-                <div className="text-sm text-white mt-1.5 font-medium">{item.label}</div>
-                <div className="text-[11px] text-stone-400 mt-0.5">{item.sub}</div>
+          <div className="mx-auto max-w-5xl rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-10 md:px-10 md:py-12">
+            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+              <div>
+                <div className="mb-3 text-sm font-semibold text-amber-400">スキャンの中身</div>
+                <h2 className="mb-4 text-2xl font-bold leading-snug text-white md:text-3xl">
+                  1カテゴリにつき、<br className="hidden sm:block" />
+                  上位10件まで。
+                </h2>
+                <p className="leading-relaxed text-stone-300">
+                  順位・商品名・その週の価格・Amazonへのリンク。
+                  仕入れ判断に必要な並びだけを、毎週同じ形で受け取れます。
+                </p>
               </div>
-            ))}
+              <RankBars />
+            </div>
+
+            <dl className="mt-10 grid grid-cols-2 gap-8 border-t border-white/10 pt-8 md:grid-cols-4">
+              {/* カウントアップは「数量」だけに使う。TOP10 や 月曜7:00 を
+                  0から数えると途中が「TOP0」「0:00」になり、壊れて見える。 */}
+              {[
+                { to: 5, suffix: "", label: "分析カテゴリ", sub: "プロプランは20" },
+                { text: "TOP10", label: "毎週の掲載順位", sub: "価格・リンク付き" },
+                { text: "月曜 7:00", label: "自動でメール配信", sub: "受け取るだけ" },
+                { to: 14, suffix: "日", label: "全額返金保証", sub: "理由は問いません" },
+              ].map((item) => (
+                <div key={item.label}>
+                  <dd className="font-mono text-2xl font-bold tracking-tight text-amber-300 md:text-3xl">
+                    {item.text ?? <CountUp to={item.to!} suffix={item.suffix} />}
+                  </dd>
+                  <dt className="mt-1.5 text-sm font-medium text-white">{item.label}</dt>
+                  <p className="mt-0.5 text-[11px] text-stone-400">{item.sub}</p>
+                </div>
+              ))}
+            </dl>
           </div>
-        </div>
         </Reveal>
       </section>
 
@@ -436,12 +460,12 @@ export default async function HomePage() {
       <section className="py-20 md:py-28 px-5">
         <Reveal>
         <div className="max-w-3xl mx-auto text-center">
-          <div className="text-sm font-semibold text-amber-600 mb-3">なぜ、このサービスなのか</div>
-          <h2 className="text-2xl md:text-3xl font-bold mb-6 text-stone-900 leading-snug">
+          <div className="text-sm font-semibold text-amber-400 mb-3">なぜ、このサービスなのか</div>
+          <h2 className="text-2xl md:text-3xl font-bold mb-6 text-white leading-snug">
             仕入れの成否は、<br className="sm:hidden" />リサーチにかける時間で決まる。<br />
             でも、その時間がいちばん足りない。
           </h2>
-          <p className="text-stone-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-stone-300 leading-relaxed max-w-2xl mx-auto">
             ランキングを開いて、価格を調べて、ライバルの数を数えて——
             カテゴリを1つ見るだけで30分。5カテゴリなら、それだけで週の半日が消えます。
             <br className="hidden sm:block" />
@@ -451,7 +475,7 @@ export default async function HomePage() {
 
         {/* 生活イメージ */}
         <div className="max-w-4xl mx-auto mt-12">
-          <figure className="relative rounded-3xl overflow-hidden border border-stone-200">
+          <figure className="relative rounded-3xl overflow-hidden border border-white/10">
             <Image
               src="/images/hero-lifestyle.webp"
               alt="月曜の朝、届いたレポートをスマートフォンで確認している様子"
@@ -460,18 +484,18 @@ export default async function HomePage() {
               className="w-full h-auto"
               sizes="(max-width: 768px) 100vw, 896px"
             />
-            <figcaption className="absolute bottom-3 right-3 bg-stone-900/60 text-white text-[10px] px-2.5 py-1 rounded-full backdrop-blur-sm">
+            <figcaption className="absolute bottom-3 right-3 bg-white/[0.04]/60 text-white text-[10px] px-2.5 py-1 rounded-full backdrop-blur-sm">
               イメージ写真
             </figcaption>
           </figure>
-          <p className="text-center text-stone-500 text-sm mt-4">
+          <p className="text-center text-stone-400 text-sm mt-4">
             届いたメールを開くだけ。リサーチにあてていた時間が、そのまま空きます。
           </p>
         </div>
 
         {/* Before / After */}
         <div className="max-w-4xl mx-auto mt-14 grid md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-2xl border border-stone-200 p-7">
+          <div className="bg-white/[0.04] rounded-2xl border border-white/10 p-7">
             <div className="text-xs font-semibold text-stone-400 uppercase tracking-wide mb-4">これまで</div>
             <ul className="space-y-3.5">
               {[
@@ -479,22 +503,22 @@ export default async function HomePage() {
                 "気になる商品を見つけるたび価格を調べ直す",
                 "どのカテゴリが伸びているか、見比べる基準がない",
               ].map((t) => (
-                <li key={t} className="flex items-start gap-3 text-sm text-stone-500">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-stone-300 shrink-0" />
-                  <span className="line-through decoration-stone-300">{t}</span>
+                <li key={t} className="flex items-start gap-3 text-sm text-stone-300">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-white/25 shrink-0" />
+                  <span className="line-through decoration-stone-500">{t}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="bg-amber-50 rounded-2xl border border-amber-200 p-7">
-            <div className="text-xs font-semibold text-amber-600 uppercase tracking-wide mb-4">これから</div>
+          <div className="bg-amber-500/10 rounded-2xl border border-amber-500/35 p-7">
+            <div className="text-xs font-semibold text-amber-400 uppercase tracking-wide mb-4">これから</div>
             <ul className="space-y-3.5">
               {[
                 "月曜の朝、メールを開くだけで5カテゴリが揃う",
                 "価格とAmazonリンクが最初から付いている",
                 "5カテゴリの順位が1枚に並び、伸びが一目でわかる",
               ].map((t) => (
-                <li key={t} className="flex items-start gap-3 text-sm text-stone-800 font-medium">
+                <li key={t} className="flex items-start gap-3 text-sm text-stone-100 font-medium">
                   <CheckCircle size={16} className="text-amber-500 mt-0.5 shrink-0" />
                   <span>{t}</span>
                 </li>
@@ -506,12 +530,12 @@ export default async function HomePage() {
       </section>
 
       {/* ── 使い方 3ステップ ── */}
-      <section className="py-20 md:py-24 px-5 bg-white border-y border-stone-100">
+      <section className="py-20 md:py-24 px-5 bg-white/[0.03] border-y border-white/10">
         <Reveal>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-stone-900 mb-3">始め方は、かんたん3ステップ</h2>
-            <p className="text-stone-500">登録から最初のレポートまで、待ち時間はありません。</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">始め方は、かんたん3ステップ</h2>
+            <p className="text-stone-400">登録から最初のレポートまで、待ち時間はありません。</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
@@ -521,11 +545,11 @@ export default async function HomePage() {
             ].map((s) => (
               <div key={s.step} className="relative">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center">{s.icon}</span>
+                  <span className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center">{s.icon}</span>
                   <span className="text-3xl font-bold text-stone-200">{s.step}</span>
                 </div>
-                <h3 className="font-semibold text-stone-900 mb-2">{s.title}</h3>
-                <p className="text-sm text-stone-500 leading-relaxed">{s.desc}</p>
+                <h3 className="font-semibold text-white mb-2">{s.title}</h3>
+                <p className="text-sm text-stone-400 leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -536,14 +560,14 @@ export default async function HomePage() {
       {/* ── 無料サンプル ── */}
       <section id="free-sample" className="scroll-mt-20 py-20 md:py-24 px-5">
         <Reveal>
-        <div className="max-w-2xl mx-auto text-center bg-white rounded-3xl border border-stone-200 shadow-sm p-8 md:p-12">
-          <div className="inline-flex items-center gap-2 bg-amber-50 text-amber-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+        <div className="max-w-2xl mx-auto text-center bg-white/[0.04] rounded-3xl border border-white/10 shadow-sm p-8 md:p-12">
+          <div className="inline-flex items-center gap-2 bg-amber-500/10 text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
             <Gift size={13} /> まずは無料で
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3 text-stone-900">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">
             実際のレポートを、1部お送りします
           </h2>
-          <p className="text-stone-600 mb-1 leading-relaxed">
+          <p className="text-stone-300 mb-1 leading-relaxed">
             メールアドレスを入れるだけ。直近の週次レポートがそのまま届きます。
           </p>
           <p className="text-stone-400 text-sm mb-8">カード登録なし。届いたレポートを見てから、続けるかどうかゆっくり決めてください。期限が来て自動的に有料プランへ切り替わることもありません。</p>
@@ -553,12 +577,12 @@ export default async function HomePage() {
       </section>
 
       {/* ── レポート内容 ── */}
-      <section className="py-20 md:py-24 px-5 bg-white border-y border-stone-100">
+      <section className="py-20 md:py-24 px-5 bg-white/[0.03] border-y border-white/10">
         <Reveal>
         <div className="max-w-5xl mx-auto">
           <div className="max-w-2xl mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-stone-900">1通に、必要なものだけを。</h2>
-            <p className="text-stone-500">毎週月曜 AM7:00、PDFで届きます。開いてすぐ仕入れ判断に使える構成です。</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">1通に、必要なものだけを。</h2>
+            <p className="text-stone-400">毎週月曜 AM7:00、PDFで届きます。開いてすぐ仕入れ判断に使える構成です。</p>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {[
@@ -578,10 +602,10 @@ export default async function HomePage() {
                 desc: "商品名からワンタップでAmazonの商品ページへ。詳細の確認がスムーズに進みます。",
               },
             ].map((feat) => (
-              <div key={feat.title} className="bg-[#faf9f7] rounded-2xl p-7 border border-stone-100 hover:border-amber-200 transition-colors">
-                <div className="w-11 h-11 rounded-xl bg-white border border-stone-100 flex items-center justify-center mb-4">{feat.icon}</div>
-                <h3 className="font-semibold text-base mb-2 text-stone-900">{feat.title}</h3>
-                <p className="text-stone-500 text-sm leading-relaxed">{feat.desc}</p>
+              <div key={feat.title} className="bg-white/[0.03] rounded-2xl p-7 border border-white/10 hover:border-amber-500/35 transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-4">{feat.icon}</div>
+                <h3 className="font-semibold text-base mb-2 text-white">{feat.title}</h3>
+                <p className="text-stone-400 text-sm leading-relaxed">{feat.desc}</p>
               </div>
             ))}
           </div>
@@ -589,12 +613,12 @@ export default async function HomePage() {
           {/* 対象カテゴリ */}
           <div className="mt-14">
             <div className="flex items-baseline justify-between mb-5 flex-wrap gap-2">
-              <h3 className="font-semibold text-stone-900">毎週お届けする5カテゴリ</h3>
+              <h3 className="font-semibold text-white">毎週お届けする5カテゴリ</h3>
               <span className="text-xs text-stone-400">各カテゴリ TOP10 ／ 写真はイメージです</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {CATEGORIES.map((c) => (
-                <div key={c.name} className="group relative rounded-2xl overflow-hidden border border-stone-200">
+                <div key={c.name} className="group relative rounded-2xl overflow-hidden border border-white/10">
                   <Image
                     src={c.img}
                     alt={c.alt}
@@ -619,13 +643,15 @@ export default async function HomePage() {
         <Reveal>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-stone-900">シンプルな2つのプラン</h2>
-            <p className="text-stone-500">スタンダードは1日あたり約50円。どちらも14日間の返金保証つきで、解約はいつでも1クリックです。</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">シンプルな2つのプラン</h2>
+            <p className="text-stone-400">スタンダードは1日あたり約50円。どちらも14日間の返金保証つきで、解約はいつでも1クリックです。</p>
           </div>
           <PlanPicker plans={PLANS} />
-          <p className="text-center text-stone-500 text-sm mt-8">
+          <p className="text-center text-stone-400 text-sm mt-8">
             決めきれないときは →{" "}
-            <a href="#free-sample" className="text-amber-600 font-semibold hover:underline">
+            <a href="#free-sample"
+              className="inline-flex min-h-[44px] items-center text-amber-400 font-semibold hover:underline
+                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
               無料サンプルで中身を確認する
             </a>
           </p>
@@ -634,12 +660,12 @@ export default async function HomePage() {
       </section>
 
       {/* ── 配信実績・データの出どころ（事実のみ） ── */}
-      <section className="py-20 md:py-24 px-5 bg-white border-y border-stone-100">
+      <section className="py-20 md:py-24 px-5 bg-white/[0.03] border-y border-white/10">
         <Reveal>
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-stone-900">配信実績と、データの出どころ</h2>
-            <p className="text-stone-500">誇張のない、確認できる事実だけを掲載しています。</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">配信実績と、データの出どころ</h2>
+            <p className="text-stone-400">誇張のない、確認できる事実だけを掲載しています。</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
@@ -657,32 +683,32 @@ export default async function HomePage() {
               { num: "50商品", label: "毎週掲載する商品数", sub: "5カテゴリ × TOP10" },
               { num: "月曜 7:00", label: "自動配信", sub: "収集から送信まで全自動" },
             ].map((s) => (
-              <div key={s.label} className="bg-[#faf9f7] border border-stone-200 rounded-2xl p-6">
-                <div className="text-2xl font-bold text-stone-900 tracking-tight">{s.num}</div>
-                <div className="text-sm font-medium text-stone-700 mt-1.5">{s.label}</div>
+              <div key={s.label} className="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+                <div className="text-2xl font-bold text-white tracking-tight">{s.num}</div>
+                <div className="text-sm font-medium text-stone-200 mt-1.5">{s.label}</div>
                 <div className="text-xs text-stone-400 mt-1">{s.sub}</div>
               </div>
             ))}
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
-            <div className="bg-[#faf9f7] border border-stone-200 rounded-2xl p-7">
+            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-7">
               <div className="flex items-center gap-2.5 mb-3">
                 <Search size={18} className="text-amber-500" />
-                <h3 className="font-semibold text-stone-900">データはどこから取っているか</h3>
+                <h3 className="font-semibold text-white">データはどこから取っているか</h3>
               </div>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-stone-300 text-sm leading-relaxed">
                 Amazon JPが一般公開しているベストセラーページから、毎週自動で収集しています。
                 独自の推定値や予測は使っていないため、Amazonの表示と大きくずれることはありません。
                 出どころが確認できるデータだけを載せています。
               </p>
             </div>
-            <div className="bg-[#faf9f7] border border-stone-200 rounded-2xl p-7">
+            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-7">
               <div className="flex items-center gap-2.5 mb-3">
                 <ShieldCheck size={18} className="text-amber-500" />
-                <h3 className="font-semibold text-stone-900">お客様の声の代わりに、事実をお伝えします</h3>
+                <h3 className="font-semibold text-white">お客様の声の代わりに、事実をお伝えします</h3>
               </div>
-              <p className="text-stone-600 text-sm leading-relaxed">
+              <p className="text-stone-300 text-sm leading-relaxed">
                 サービスを始めて日が浅く、掲載できる利用者の声がまだありません。
                 実在しない感想を載せることはしないので、ご利用の方から許諾をいただけ次第、
                 実際の声だけを掲載します。それまでは、無料サンプルで中身をご自身で確かめてください。
@@ -696,13 +722,13 @@ export default async function HomePage() {
       {/* ── 返金保証 ── */}
       <section className="py-16 px-5">
         <Reveal>
-        <div className="max-w-3xl mx-auto bg-amber-50 border border-amber-200 rounded-3xl p-8 md:p-10 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-          <span className="shrink-0 w-16 h-16 rounded-2xl bg-white border border-amber-200 flex items-center justify-center">
+        <div className="max-w-3xl mx-auto bg-amber-500/10 border border-amber-500/35 rounded-3xl p-8 md:p-10 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+          <span className="shrink-0 w-16 h-16 rounded-2xl bg-white/[0.04] border border-amber-500/35 flex items-center justify-center">
             <ShieldCheck size={30} className="text-amber-500" />
           </span>
           <div>
-            <h2 className="text-xl font-bold text-stone-900 mb-2">14日間、まるごと返金保証</h2>
-            <p className="text-stone-600 text-sm leading-relaxed">
+            <h2 className="text-xl font-bold text-white mb-2">14日間、まるごと返金保証</h2>
+            <p className="text-stone-300 text-sm leading-relaxed">
               有料プランに進んだあとでも、14日以内なら理由を問わず全額返金します。
               「思っていたのと違った」で構いません。合うかどうかを、リスクなしで確かめてください。
             </p>
@@ -712,18 +738,18 @@ export default async function HomePage() {
       </section>
 
       {/* ── FAQ ── */}
-      <section id="faq" className="scroll-mt-20 py-20 md:py-24 px-5 bg-white border-t border-stone-100">
+      <section id="faq" className="scroll-mt-20 py-20 md:py-24 px-5 bg-white/[0.03] border-t border-white/10">
         <Reveal>
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-10 text-stone-900 text-center">よくある質問</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-10 text-white text-center">よくある質問</h2>
           <div className="space-y-3">
             {FAQS.map((faq) => (
-              <details key={faq.q} className="group bg-[#faf9f7] rounded-2xl border border-stone-200 p-6 [&_summary]:list-none">
-                <summary className="flex items-center justify-between gap-4 cursor-pointer font-semibold text-stone-900 leading-snug">
+              <details key={faq.q} className="group bg-white/[0.03] rounded-2xl border border-white/10 p-6 [&_summary]:list-none">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer font-semibold text-white leading-snug">
                   {faq.q}
-                  <span className="shrink-0 w-6 h-6 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-400 group-open:rotate-45 transition-transform">＋</span>
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-stone-400 group-open:rotate-45 transition-transform">＋</span>
                 </summary>
-                <div className="text-stone-600 text-sm leading-relaxed mt-4">{faq.a}</div>
+                <div className="text-stone-300 text-sm leading-relaxed mt-4">{faq.a}</div>
               </details>
             ))}
           </div>
@@ -735,7 +761,7 @@ export default async function HomePage() {
       <section className="px-5 pb-24 pt-4">
         <Reveal>
         {/* overflow-hidden だけでは装飾グローが横スクロールを生むため max-w も併用 */}
-        <div className="max-w-4xl mx-auto bg-stone-900 rounded-3xl px-6 py-14 md:py-20 text-center relative overflow-hidden isolate">
+        <div className="max-w-4xl mx-auto bg-white/[0.04] rounded-3xl px-6 py-14 md:py-20 text-center relative overflow-hidden isolate">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[500px] h-[300px] bg-amber-500/20 blur-3xl -z-10" aria-hidden />
           <div className="relative">
             <h2 className="text-2xl md:text-4xl font-bold mb-4 text-white leading-tight">
@@ -751,27 +777,27 @@ export default async function HomePage() {
                 <Gift size={18} /> 無料サンプルを受け取る
               </a>
               <a href="#pricing"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base px-8 py-4 rounded-full transition-colors">
+                className="inline-flex items-center justify-center gap-2 bg-white/[0.04]/10 hover:bg-white/[0.04]/10 border border-white/20 text-white font-semibold text-base px-8 py-4 rounded-full transition-colors">
                 料金プランを見る <ArrowRight size={16} />
               </a>
             </div>
-            <p className="text-stone-500 text-xs mt-6">カード登録なしで無料サンプル ／ 解約はいつでも1クリック</p>
+            <p className="text-stone-400 text-xs mt-6">カード登録なしで無料サンプル ／ 解約はいつでも1クリック</p>
           </div>
         </div>
         </Reveal>
       </section>
 
       {/* ── フッター ── */}
-      <footer className="py-10 px-5 border-t border-stone-200">
+      <footer className="py-10 px-5 border-t border-white/10">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="flex items-center gap-2 font-bold text-sm text-stone-900">
+          <span className="flex items-center gap-2 font-bold text-sm text-white">
             <span className="w-6 h-6 rounded-md bg-amber-500 text-white flex items-center justify-center text-[10px]">FB</span>
             FBAトレンドレーダー
           </span>
-          <div className="flex gap-6 text-sm text-stone-500">
-            <Link href="/terms" className="inline-flex items-center min-h-[44px] px-1 hover:text-stone-900 transition-colors">利用規約</Link>
-            <Link href="/privacy" className="inline-flex items-center min-h-[44px] px-1 hover:text-stone-900 transition-colors">プライバシーポリシー</Link>
-            <Link href="/contact" className="inline-flex items-center min-h-[44px] px-1 hover:text-stone-900 transition-colors">お問い合わせ</Link>
+          <div className="flex gap-6 text-sm text-stone-400">
+            <Link href="/terms" className="inline-flex items-center min-h-[44px] px-1 hover:text-white transition-colors">利用規約</Link>
+            <Link href="/privacy" className="inline-flex items-center min-h-[44px] px-1 hover:text-white transition-colors">プライバシーポリシー</Link>
+            <Link href="/contact" className="inline-flex items-center min-h-[44px] px-1 hover:text-white transition-colors">お問い合わせ</Link>
           </div>
           <p className="text-xs text-stone-400">© 2026 FBAトレンドレーダー</p>
         </div>

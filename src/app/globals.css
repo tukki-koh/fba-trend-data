@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
+/* このLPはダーク基調で設計している。OSのライト設定で白地になると
+   各セクションの半透明な面が成立しないため、配色は固定する。 */
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
+  --background: #0a0907;
+  --foreground: #e7e5e4;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -10,13 +13,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
