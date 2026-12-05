@@ -369,7 +369,7 @@ export default async function HomePage() {
             <div className="mb-4">
               <HeroEmailCapture />
             </div>
-            <p className="mb-9 text-sm text-stone-400">30秒で届きます。カード登録は不要です。</p>
+            <p className="mb-9 text-sm text-stone-400">30秒で届きます。カード登録は不要です。中身を見てから、続けるかどうかを決められます。</p>
 
             {/* 事実だけを並べる。実績や利用者数のような裏づけのない数字は書かない */}
             <dl className="flex flex-wrap gap-x-10 gap-y-5 border-t border-white/10 pt-7">
