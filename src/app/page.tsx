@@ -369,7 +369,7 @@ export default async function HomePage() {
             <div className="mb-4">
               <HeroEmailCapture />
             </div>
-            <p className="mb-9 text-sm text-stone-400">30秒で届きます。カード登録は不要です。中身を見てから、続けるかどうかを決められます。</p>
+            <p className="mb-9 text-sm text-stone-400">30秒で届きます。カード登録不要、今すぐ中身を確認できます。</p>
 
             {/* 事実だけを並べる。実績や利用者数のような裏づけのない数字は書かない */}
             <dl className="flex flex-wrap gap-x-10 gap-y-5 border-t border-white/10 pt-7">
@@ -680,12 +680,25 @@ export default async function HomePage() {
                 label: "連続配信",
                 sub: "配信の抜けはありません",
               },
-              { num: "50商品", label: "毎週掲載する商品数", sub: "5カテゴリ × TOP10" },
+              {
+                num: deliveryStats.lastDeliveryLabel || "集計中",
+                label: "直近の配信",
+                sub: "稼働中・配信は止まっていません",
+                live: true,
+              },
               { num: "月曜 7:00", label: "自動配信", sub: "収集から送信まで全自動" },
             ].map((s) => (
               <div key={s.label} className="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
                 <div className="text-2xl font-bold text-white tracking-tight">{s.num}</div>
-                <div className="text-sm font-medium text-stone-200 mt-1.5">{s.label}</div>
+                <div className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-stone-200">
+                  {s.live && (
+                    <span className="relative flex h-1.5 w-1.5 shrink-0">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    </span>
+                  )}
+                  {s.label}
+                </div>
                 <div className="text-xs text-stone-400 mt-1">{s.sub}</div>
               </div>
             ))}
