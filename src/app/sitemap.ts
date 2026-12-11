@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { TREND_CATEGORIES } from "@/lib/trends";
 
 const SITE_URL = "https://fba-trend-data.vercel.app";
 
@@ -22,5 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.5,
     },
+    ...TREND_CATEGORIES.map((c) => ({
+      url: `${SITE_URL}/trends/${c.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
   ];
 }

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { CheckCircle, ShieldCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 
 type Plan = {
   name: string;
@@ -99,7 +100,9 @@ export default function PlanPicker({ plans }: { plans: Plan[] }) {
               </ul>
               <Link
                 href={plan.href}
-                className={`w-full text-center py-3.5 rounded-full font-semibold text-base transition-colors ${
+                // 課金開始の入口に到達した数を取る。実際の成約はStripeのWebhook側で確定する。
+                onClick={() => track("checkout_start", { plan: plan.name, price: plan.price })}
+                className={`block w-full min-h-[44px] text-center py-3.5 rounded-full font-semibold text-base transition-colors ${
                   plan.highlight
                     ? "bg-amber-500 hover:bg-amber-400 text-white"
                     : "bg-amber-500 hover:bg-amber-600 text-white"

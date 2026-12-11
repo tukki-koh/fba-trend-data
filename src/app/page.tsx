@@ -278,12 +278,13 @@ function ReportPreview() {
   );
 }
 
+// slug は公開カテゴリページ（/trends/<slug>）に対応。src/lib/trends.ts と揃える。
 const CATEGORIES = [
-  { name: "ペット用品", img: "/images/cat-pet.webp", alt: "犬用のリードとおもちゃ" },
-  { name: "アウトドア", img: "/images/cat-outdoor.webp", alt: "キャンバス地のバックパックと水筒" },
-  { name: "キッチン", img: "/images/cat-kitchen.webp", alt: "木製のキッチンツールとリネンクロス" },
-  { name: "ビューティー", img: "/images/cat-beauty.webp", alt: "スキンケア用のボトル" },
-  { name: "ベビー", img: "/images/cat-baby.webp", alt: "ベビー用のブランケットと木のおもちゃ" },
+  { name: "ペット用品", slug: "pet", img: "/images/cat-pet.webp", alt: "犬用のリードとおもちゃ" },
+  { name: "アウトドア", slug: "outdoor", img: "/images/cat-outdoor.webp", alt: "キャンバス地のバックパックと水筒" },
+  { name: "キッチン", slug: "kitchen", img: "/images/cat-kitchen.webp", alt: "木製のキッチンツールとリネンクロス" },
+  { name: "ビューティー", slug: "beauty", img: "/images/cat-beauty.webp", alt: "スキンケア用のボトル" },
+  { name: "ベビー", slug: "baby", img: "/images/cat-baby.webp", alt: "ベビー用のブランケットと木のおもちゃ" },
 ];
 
 export default async function HomePage() {
@@ -614,11 +615,15 @@ export default async function HomePage() {
           <div className="mt-14">
             <div className="flex items-baseline justify-between mb-5 flex-wrap gap-2">
               <h3 className="font-semibold text-white">毎週お届けする5カテゴリ</h3>
-              <span className="text-xs text-stone-400">各カテゴリ TOP10 ／ 写真はイメージです</span>
+              <span className="text-xs text-stone-400">カテゴリ名を押すと今週のTOP10が見られます</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {CATEGORIES.map((c) => (
-                <div key={c.name} className="group relative rounded-2xl overflow-hidden border border-white/10">
+                <Link
+                  key={c.name}
+                  href={`/trends/${c.slug}`}
+                  className="group relative block overflow-hidden rounded-2xl border border-white/10 transition-colors hover:border-amber-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                >
                   <Image
                     src={c.img}
                     alt={c.alt}
@@ -629,8 +634,9 @@ export default async function HomePage() {
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-900/85 to-transparent pt-8 pb-3 px-3">
                     <span className="text-white text-sm font-semibold">{c.name}</span>
+                    <span className="mt-0.5 block text-[11px] text-amber-300">今週のTOP10を見る</span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

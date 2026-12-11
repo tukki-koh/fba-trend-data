@@ -1,8 +1,9 @@
 "use client";
 import { useState } from "react";
 import { ArrowRight, Gift, CheckCircle, Loader2 } from "lucide-react";
+import { track } from "@vercel/analytics";
 
-export default function HeroEmailCapture() {
+export default function HeroEmailCapture({ source = "hero" }: { source?: string }) {
   const [email, setEmail]     = useState("");
   const [status, setStatus]   = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -15,11 +16,17 @@ export default function HeroEmailCapture() {
       const res = await fetch("/api/free-sample", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({
+          email,
+          source,
+          landingPath: typeof window !== "undefined" ? window.location.pathname : null,
+        }),
       });
       const data = await res.json();
       if (res.ok) {
         setStatus("success");
+        // 登録の到達を数える。どのフォームから来たかも一緒に送る。
+        track("free_sample_signup", { source });
         setMessage(data.message ?? "送信しました！");
       } else {
         setStatus("error");

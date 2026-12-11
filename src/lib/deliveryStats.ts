@@ -7,6 +7,8 @@ export type DeliveryStats = {
   consecutiveWeeks: number;
   /** 最初の配信日（JST表示用にフォーマット済み） */
   firstDeliveryLabel: string;
+  /** 直近の配信日（JST表示用にフォーマット済み） */
+  lastDeliveryLabel: string;
 };
 
 // フォールバック値。Supabase接続に失敗した場合のみ使用する（本番では実データを表示する）
@@ -14,6 +16,7 @@ const FALLBACK_STATS: DeliveryStats = {
   totalReports: 0,
   consecutiveWeeks: 0,
   firstDeliveryLabel: "",
+  lastDeliveryLabel: "",
 };
 
 function parseWeekLabel(label: string): { year: number; week: number } | null {
@@ -71,14 +74,17 @@ export async function getDeliveryStats(): Promise<DeliveryStats> {
     }
 
     const firstPublishedAt = data[0].published_at;
-    const firstDeliveryLabel = new Date(firstPublishedAt).toLocaleDateString("ja-JP", {
+    const lastPublishedAt = data[data.length - 1].published_at;
+    const dateFormat: Intl.DateTimeFormatOptions = {
       year: "numeric",
       month: "long",
       day: "numeric",
       timeZone: "Asia/Tokyo",
-    });
+    };
+    const firstDeliveryLabel = new Date(firstPublishedAt).toLocaleDateString("ja-JP", dateFormat);
+    const lastDeliveryLabel = new Date(lastPublishedAt).toLocaleDateString("ja-JP", dateFormat);
 
-    return { totalReports, consecutiveWeeks, firstDeliveryLabel };
+    return { totalReports, consecutiveWeeks, firstDeliveryLabel, lastDeliveryLabel };
   } catch (e) {
     console.error("[deliveryStats] unexpected error:", e);
     return FALLBACK_STATS;

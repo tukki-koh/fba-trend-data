@@ -6,7 +6,15 @@ const FROM_EMAIL     = process.env.FROM_EMAIL!;
 const SITE_URL       = process.env.NEXT_PUBLIC_SITE_URL!;
 
 export async function POST(req: NextRequest) {
-  const { email } = await req.json();
+  const { email, source, landingPath } = await req.json();
+
+  // どこから登録されたかを残す。これが無いと、X投稿・カテゴリページ・LPの
+  // どれが効いたのか後から判別できない。値は信用せず、長さと形だけ整える。
+  const safe = (v: unknown, max: number) =>
+    typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
+  const signupSource = safe(source, 60);
+  const signupPath = safe(landingPath, 200);
+  const referrer = safe(req.headers.get("referer"), 300);
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "有効なメールアドレスを入力してください" }, { status: 400 });
@@ -30,7 +38,14 @@ export async function POST(req: NextRequest) {
   const { error: upsertError } = await supabaseAdmin
     .from("members")
     .upsert(
-      { email, plan: "trial", status: "trial" },
+      {
+        email,
+        plan: "trial",
+        status: "trial",
+        source: signupSource,
+        landing_path: signupPath,
+        referrer,
+      },
       { onConflict: "email" }
     );
 

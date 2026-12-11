@@ -338,6 +338,48 @@ def save_report_record(storage_path: str) -> None:
     resp.raise_for_status()
     print("[OK] DBレコード保存完了")
 
+def save_trend_items(trend_data: dict) -> None:
+    """週次データを trend_items に構造化して保存する。
+
+    これまで成果物はPDFだけで、DBに問い合わせられる形が無かった。
+    公開カテゴリページ（/trends/<カテゴリ>）はこのテーブルを読むので、
+    ここが書かれないとページが空になる。
+    失敗してもメール配信は止めない（配信が本体のため）。
+    """
+    rows = []
+    for category, items in trend_data.items():
+        for i, it in enumerate(items[:20], start=1):
+            price = (it.get("price") or "").strip()
+            digits = "".join(ch for ch in price if ch.isdigit())
+            rows.append({
+                "week_label":  ISO_WEEK,
+                "category":    category,
+                "rank":        i,
+                "title":       (it.get("title") or "").strip()[:300],
+                "price":       price or None,
+                "price_value": int(digits) if digits else None,
+                "asin":        (it.get("asin") or None),
+                "url":         (it.get("url") or None),
+            })
+    if not rows:
+        print("[WARN] trend_items: 保存対象が0件のためスキップ")
+        return
+
+    url = f"{SUPABASE_URL}/rest/v1/trend_items?on_conflict=week_label,category,rank"
+    headers = {
+        "Authorization": f"Bearer {SUPABASE_KEY}",
+        "apikey":        SUPABASE_KEY,
+        "Content-Type":  "application/json",
+        "Prefer":        "resolution=merge-duplicates",
+    }
+    try:
+        resp = requests.post(url, headers=headers, json=rows, timeout=30)
+        resp.raise_for_status()
+        print(f"[OK] trend_items 保存完了（{len(rows)}件）")
+    except Exception as e:
+        print(f"[WARN] trend_items 保存に失敗（配信は続行）: {e}")
+
+
 # ────────────────────────────────────────────
 # 4. 会員全員にメール送信（Resend）
 # ────────────────────────────────────────────
@@ -1706,6 +1748,7 @@ if __name__ == "__main__":
         print("[REPORT] Supabaseにアップロード中...")
         storage_path = upload_to_supabase(pdf_path)
         save_report_record(storage_path)
+        save_trend_items(trends)
 
         print("[REPORT] 会員リスト取得中...")
         emails = get_active_members()
