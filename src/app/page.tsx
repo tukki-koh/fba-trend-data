@@ -530,7 +530,10 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      {/* ── 使い方 3ステップ ── */}
+      {/* ── 使い方 3ステップ ──
+          手本: Duolingo のレッスンパス。「今どこにいて、次に何を押すか」を
+          色の塗りだけで示す。今は必ずStep01が未着手なので、そこだけ塗って
+          "ここから始める" を迷わせない。線は md 以上でだけ繋ぐ（3列グリッド前提）。 */}
       <section className="py-20 md:py-24 px-5 bg-white/[0.03] border-y border-white/10">
         <Reveal>
         <div className="max-w-4xl mx-auto">
@@ -538,21 +541,40 @@ export default async function HomePage() {
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">始め方は、かんたん3ステップ</h2>
             <p className="text-stone-400">登録から最初のレポートまで、待ち時間はありません。</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="relative grid md:grid-cols-3 gap-8">
+            {/* ステップ間をつなぐ線。アイコンの中心（左端から55px）の高さに引く */}
+            <div className="hidden md:block absolute left-[calc(16.666%+2px)] right-[calc(16.666%+2px)] top-[22px] h-px bg-gradient-to-r from-amber-500/60 via-white/10 to-white/10" aria-hidden />
             {[
-              { icon: <Gift size={22} className="text-amber-500" />, step: "01", title: "無料サンプルを受け取る", desc: "メールアドレスだけで、直近のレポートを1部お届け。カード登録は不要です。" },
+              { icon: <Gift size={22} />, step: "01", title: "無料サンプルを受け取る", desc: "メールアドレスだけで、直近のレポートを1部お届け。カード登録は不要です。", href: "#free-sample", active: true },
               { icon: <Search size={22} className="text-amber-500" />, step: "02", title: "中身を見て決める", desc: "データの粒度と使い勝手を確認してから、続けるかどうか判断してください。" },
               { icon: <Mail size={22} className="text-amber-500" />, step: "03", title: "毎週月曜に受け取る", desc: "以降は自動配信。届いたメールを開くだけで、その週のリサーチが完了します。" },
-            ].map((s) => (
-              <div key={s.step} className="relative">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center">{s.icon}</span>
-                  <span className="text-3xl font-bold text-stone-200">{s.step}</span>
-                </div>
-                <h3 className="font-semibold text-white mb-2">{s.title}</h3>
-                <p className="text-sm text-stone-400 leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
+            ].map((s) => {
+              const Wrapper = s.href ? "a" : "div";
+              return (
+                <Wrapper key={s.step} href={s.href} className="relative block group">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className={`relative shrink-0 w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
+                      s.active
+                        ? "bg-amber-500 border border-amber-400 text-white shadow-lg shadow-amber-500/30"
+                        : "bg-amber-500/10 border border-amber-500/25 text-amber-500"
+                    }`}>
+                      {s.icon}
+                      {s.active && (
+                        <span className="absolute -top-1.5 -right-1.5 flex h-3 w-3">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75 motion-reduce:hidden" />
+                          <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-400 border-2 border-[#0f0d0a]" />
+                        </span>
+                      )}
+                    </span>
+                    <span className={`text-3xl font-bold ${s.active ? "text-white" : "text-stone-200"}`}>{s.step}</span>
+                  </div>
+                  <h3 className={`font-semibold mb-2 ${s.active ? "text-white underline decoration-amber-500/50 decoration-2 underline-offset-4 group-hover:decoration-amber-400" : "text-white"}`}>
+                    {s.title}{s.active && <span className="ml-2 text-xs font-semibold text-amber-400">← ここから</span>}
+                  </h3>
+                  <p className="text-sm text-stone-400 leading-relaxed">{s.desc}</p>
+                </Wrapper>
+              );
+            })}
           </div>
         </div>
         </Reveal>
