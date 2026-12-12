@@ -785,7 +785,7 @@ export default async function HomePage() {
           <h2 className="text-2xl md:text-3xl font-bold mb-10 text-white text-center">よくある質問</h2>
           <div className="space-y-3">
             {FAQS.map((faq) => (
-              <details key={faq.q} className="group bg-white/[0.03] rounded-2xl border border-white/10 p-6 [&_summary]:list-none">
+              <details key={faq.q} open={faq.q === FAQS[0].q} className="group bg-white/[0.03] rounded-2xl border border-white/10 p-6 [&_summary]:list-none">
                 <summary className="flex items-center justify-between gap-4 cursor-pointer font-semibold text-white leading-snug">
                   {faq.q}
                   <span className="shrink-0 w-6 h-6 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-stone-400 group-open:rotate-45 transition-transform">＋</span>
