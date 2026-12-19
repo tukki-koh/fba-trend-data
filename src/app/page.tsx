@@ -1,4 +1,4 @@
-import { CheckCircle, TrendingUp, ShieldCheck, ArrowRight, Gift, Mail, FileText, Search } from "lucide-react";
+import { CheckCircle, TrendingUp, ShieldCheck, ArrowRight, Gift, Mail, FileText, Search, Minus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -68,6 +68,31 @@ const PLANS = [
     highlight: false,
   },
 ];
+
+// ── サンプル/スタンダード/プロの比較表 ──
+// 手本: Spotifyの「Free vs Premium」比較表。無料のままだと何を逃すかを
+// 行ごとに並べて見せることで、アップグレードの判断材料を一覧化する（loss framing）。
+// 誇張のリスクを避けるため、全行とも実際の提供内容のみを記載する。
+const COMPARISON_ROWS = [
+  { label: "料金", free: "¥0", standard: "¥1,480/月", pro: "¥2,480/月" },
+  { label: "配信頻度", free: "お試しに1通のみ", standard: "毎週月曜 自動配信", pro: "毎週月曜 自動配信" },
+  { label: "カテゴリ数", free: "1カテゴリ", standard: "5カテゴリ", pro: "20カテゴリ" },
+  { label: "価格・Amazonリンク", free: true, standard: true, pro: true },
+  { label: "過去レポートの閲覧", free: false, standard: "過去4週分", pro: "過去3ヶ月分" },
+  { label: "価格変動アラート", free: false, standard: false, pro: true },
+  { label: "Excelダウンロード(.xlsx)", free: false, standard: false, pro: true },
+  { label: "14日間全額返金保証", free: "—", standard: true, pro: true },
+] as const;
+
+function ComparisonCell({ value }: { value: string | boolean }) {
+  if (value === true) {
+    return <CheckCircle size={17} className="mx-auto text-amber-400" />;
+  }
+  if (value === false) {
+    return <Minus size={15} className="mx-auto text-stone-600" />;
+  }
+  return <span className="text-stone-300">{value}</span>;
+}
 
 const FAQS = [
   {
@@ -683,6 +708,34 @@ export default async function HomePage() {
               無料サンプルで中身を確認する
             </a>
           </p>
+
+          {/* サンプル/スタンダード/プロの比較表（Spotifyの Free vs Premium 型） */}
+          <div className="mt-16">
+            <h3 className="text-center font-semibold text-white mb-1.5">無料サンプルのままだと、何が変わる？</h3>
+            <p className="text-center text-stone-400 text-sm mb-7">3つを並べると、迷いどころがはっきりします。</p>
+            <div className="overflow-x-auto rounded-2xl border border-white/10">
+              <table className="w-full min-w-[520px] border-collapse text-sm">
+                <thead>
+                  <tr className="bg-white/[0.04]">
+                    <th scope="col" className="text-left font-medium text-stone-400 px-5 py-4 w-[34%]"> </th>
+                    <th scope="col" className="text-center font-semibold text-stone-300 px-3 py-4">無料サンプル</th>
+                    <th scope="col" className="text-center font-semibold text-white px-3 py-4 bg-amber-500/10">スタンダード</th>
+                    <th scope="col" className="text-center font-semibold text-stone-300 px-3 py-4">プロ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON_ROWS.map((row, i) => (
+                    <tr key={row.label} className={i % 2 === 1 ? "bg-white/[0.02]" : undefined}>
+                      <th scope="row" className="text-left font-normal text-stone-300 px-5 py-3.5 border-t border-white/10">{row.label}</th>
+                      <td className="text-center px-3 py-3.5 border-t border-white/10"><ComparisonCell value={row.free} /></td>
+                      <td className="text-center px-3 py-3.5 border-t border-white/10 bg-amber-500/[0.06]"><ComparisonCell value={row.standard} /></td>
+                      <td className="text-center px-3 py-3.5 border-t border-white/10"><ComparisonCell value={row.pro} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
         </Reveal>
       </section>
