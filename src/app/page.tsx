@@ -616,7 +616,7 @@ export default async function HomePage() {
             実際のレポートを、1部お送りします
           </h2>
           <p className="text-stone-300 mb-1 leading-relaxed">
-            メールアドレスを入れるだけ。直近の週次レポートがそのまま届きます。
+            メールアドレスを入れるだけ。今週分の実物レポートが、このあと30秒で届きます。
           </p>
           <p className="text-stone-400 text-sm mb-8">カード登録なし。届いたレポートを見てから、続けるかどうかゆっくり決めてください。期限が来て自動的に有料プランへ切り替わることもありません。</p>
           <FreeSampleForm />
