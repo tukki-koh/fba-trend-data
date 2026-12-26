@@ -697,7 +697,7 @@ export default async function HomePage() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">シンプルな2つのプラン</h2>
-            <p className="text-stone-400">スタンダードは1日あたり約50円。どちらも14日間の返金保証つきで、解約はいつでも1クリックです。</p>
+            <p className="text-stone-400">迷ったら、まずスタンダードを。1日あたり約50円で、どちらも14日間の返金保証つき、解約はいつでも1クリックです。</p>
           </div>
           <PlanPicker plans={PLANS} />
           <p className="text-center text-stone-400 text-sm mt-8">
