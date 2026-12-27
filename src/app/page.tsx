@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import FreeSampleForm from "@/components/FreeSampleForm";
 import HeroEmailCapture from "@/components/HeroEmailCapture";
+import NextDeliveryCountdown from "@/components/NextDeliveryCountdown";
 import PlanPicker from "@/components/PlanPicker";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import Reveal from "@/components/Reveal";
@@ -391,6 +392,8 @@ export default async function HomePage() {
               Amazon JPの売れ筋ランキングTOP10を5カテゴリ分、価格とリンクつきで自動収集。
               リサーチに溶けていた時間が、コーヒーを淹れる間に終わります。
             </p>
+
+            <NextDeliveryCountdown />
 
             <div className="mb-4">
               <HeroEmailCapture />
